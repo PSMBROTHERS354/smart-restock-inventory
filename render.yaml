@@ -1,0 +1,51 @@
+databases:
+  - name: smart-restock-db
+    plan: free
+    databaseName: smart_restock
+    user: smart_restock
+
+services:
+  - name: smart-restock-api
+    type: web
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        fromDatabase:
+          name: smart-restock-db
+          property: connectionString
+      - key: CORS_ORIGINS
+        value: '["https://smart-restock-frontend.onrender.com"]'
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: SIMULATION_ENABLED
+        value: "true"
+      - key: SIMULATION_INTERVAL_SECONDS
+        value: "15"
+      - key: SIMULATION_TIME_SCALE_SECONDS
+        value: "90"
+      - key: DEMAND_LOOKBACK_DAYS
+        value: "30"
+      - key: ALERT_COOLDOWN_HOURS
+        value: "4"
+
+  - name: smart-restock-frontend
+    type: web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://smart-restock-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

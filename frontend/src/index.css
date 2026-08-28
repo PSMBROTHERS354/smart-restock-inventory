@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #EEF2F6;
+  --color-panel: #FFFFFF;
+  --color-ink: #1C2531;
+  --color-muted: #6B7688;
+
+  --color-cobalt: #2F6FED;
+  --color-coral: #E8543A;
+  --color-amber: #F5A623;
+  --color-teal: #14919B;
+
+  --color-cat-electronics: #2F6FED;
+  --color-cat-groceries: #3FA796;
+  --color-cat-health-beauty: #E85D9E;
+  --color-cat-home-garden: #5FA85E;
+  --color-cat-sports: #F5A623;
+  --color-cat-automotive: #6B5FCC;
+  --color-cat-clothing: #E8543A;
+  --color-cat-office-supplies: #4FA8C9;
+
+  --font-display: "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #D6DEE8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

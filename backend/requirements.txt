@@ -1,0 +1,36 @@
+# ==============================
+# Smart Restock Inventory Alert System — Backend Requirements
+# ==============================
+
+# --- Core Web Framework ---
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+
+# --- Database / ORM ---
+sqlalchemy==2.0.35
+# Only needed if DATABASE_URL points at Postgres (e.g. Render's managed
+# Postgres) rather than SQLite - harmless to install either way.
+psycopg2-binary==2.9.10
+
+# --- Data Validation ---
+pydantic==2.9.2
+pydantic-settings==2.5.2
+
+# --- Environment Variables ---
+python-dotenv==1.0.1
+
+# --- Background Jobs / Simulation Engine ---
+apscheduler==3.10.4
+
+# --- Synthetic Data Generation ---
+faker==29.0.0
+
+# --- AI / LLM Layer ---
+groq==0.11.0
+
+# --- Testing ---
+pytest==8.3.3
+httpx==0.27.2
+
+# --- Dev Utilities ---
+python-multipart==0.0.12
